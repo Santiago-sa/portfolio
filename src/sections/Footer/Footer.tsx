@@ -134,7 +134,7 @@ export function Footer() {
                     event.currentTarget.style.color = "#7070a0";
                   }}
                 >
-                  {link.label}
+                  {tr(link.label)}
                 </a>
               ))}
             </nav>

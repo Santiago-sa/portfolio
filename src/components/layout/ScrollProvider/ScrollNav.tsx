@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useLang } from "@/i18n/LangProvider";
 import { SECTIONS, useScroll } from "./ScrollProvider";
 
 export function ScrollNav() {
+  const { tr } = useLang();
   const { activeSection } = useScroll();
   const [hov, setHov] = useState<string | null>(null);
   const activeIdx = Math.max(SECTIONS.findIndex((s) => s.id === activeSection), 0);
@@ -37,11 +39,11 @@ export function ScrollNav() {
                 opacity: hov === s.id || active ? 1 : 0,
               }}
             >
-              {s.label}
+              {tr(s.label)}
             </span>
             <button
               type="button"
-              aria-label={s.label}
+              aria-label={tr(s.label)}
               onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth" })}
               className="block cursor-pointer rounded-full p-0 outline-none"
               style={{
