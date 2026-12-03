@@ -176,18 +176,7 @@ export function Contact() {
             CONTENIDO
         ========================================================= */}
 
-        <div
-          style={{
-            display: "grid",
-
-            gridTemplateColumns:
-              "1fr 1.28fr",
-
-            gap: "58px",
-
-            alignItems: "start",
-          }}
-        >
+        <div className="contact-grid">
           {/* =======================================================
               INFORMACIÓN DE CONTACTO
           ======================================================= */}
@@ -257,18 +246,7 @@ export function Contact() {
             <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
             {/* NOMBRE + EMAIL */}
 
-            <div
-              style={{
-                display: "grid",
-
-                gridTemplateColumns:
-                  "1fr 1fr",
-
-                gap: "16px",
-
-                marginBottom: "16px",
-              }}
-            >
+            <div className="contact-form-row">
               {/* NOMBRE */}
 
               <div>
