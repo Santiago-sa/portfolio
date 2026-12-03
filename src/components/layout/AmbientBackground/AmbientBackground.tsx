@@ -1,47 +1,27 @@
 export function AmbientBackground() {
   return (
-    <div
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      aria-hidden="true"
-    >
-      {/* Cyan glow */}
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      {/* Resplandor cian (sin filtros blur: mucho más barato de pintar) */}
       <div
-        className="
-          absolute
-          -left-40
-          -top-40
-          h-[500px]
-          w-[500px]
-          rounded-full
-          bg-cyan/10
-          blur-[120px]
-        "
+        className="absolute -left-52 -top-52 h-[800px] w-[800px]"
+        style={{ background: "radial-gradient(closest-side, rgba(0,212,255,0.10), transparent)" }}
       />
 
-      {/* Violet glow */}
+      {/* Resplandor violeta */}
       <div
-        className="
-          absolute
-          -right-40
-          top-[30%]
-          h-[500px]
-          w-[500px]
-          rounded-full
-          bg-violet/10
-          blur-[120px]
-        "
+        className="absolute -right-52 top-[22%] h-[800px] w-[800px]"
+        style={{ background: "radial-gradient(closest-side, rgba(124,58,237,0.10), transparent)" }}
       />
 
-      {/* Background grid */}
+      {/* Cuadrícula */}
       <div
-        className="
-          absolute
-          inset-0
-          opacity-[0.035]
-          [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)]
-          [background-size:60px_60px]
-        "
+        className="absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.5) 1px,transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
       />
     </div>
-  )
+  );
 }

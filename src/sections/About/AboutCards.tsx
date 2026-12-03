@@ -42,7 +42,6 @@ export function AboutCards() {
               borderRadius: "12px",
               padding: "22px",
               transition: "all 0.3s",
-              backdropFilter: "blur(4px)",
               height: "100%",
             }}
             onMouseEnter={(e) => {

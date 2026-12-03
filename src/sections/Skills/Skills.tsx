@@ -178,7 +178,6 @@ export function Skills() {
 
                   transition: "all 0.22s",
 
-                  backdropFilter: "blur(4px)",
                 }}
               >
                 {tr(categoryLabels[category])}
@@ -236,7 +235,6 @@ export function Skills() {
                 cursor: "default",
                 transition: "all 0.28s cubic-bezier(0.34,1.56,0.64,1)",
                 opacity: hovered && hovered !== skill.name ? 0.35 : 1,
-                backdropFilter: "blur(4px)",
 
                 /*
                  * Altura fija de cada tarjeta.

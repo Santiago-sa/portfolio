@@ -330,7 +330,6 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   overflow: hidden;
-  backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -560,7 +559,6 @@
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 600;
-  backdrop-filter: blur(8px);
 }
 
 .project-card-body {
@@ -607,4 +605,15 @@
 @media (max-width: 1000px) {
   .exp-grid { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
   .exp-line, .exp-dot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

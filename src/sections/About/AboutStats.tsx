@@ -41,7 +41,6 @@ export function AboutStats() {
             key={t.about.stats[index]}
             style={{
               background: 'rgba(255,255,255,0.03)',
-              backdropFilter: 'blur(4px)',
               padding: '24px',
               textAlign: 'center',
               borderRight:

@@ -44,7 +44,6 @@ export function CodeTerminal() {
         border
         border-white/[0.07]
         bg-[rgba(8,8,20,0.8)]
-        backdrop-blur-xl
       "
     >
       {/* Terminal header */}

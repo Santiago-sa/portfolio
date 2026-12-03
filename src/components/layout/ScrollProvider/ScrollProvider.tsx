@@ -10,23 +10,23 @@ export const SECTIONS = [
 ];
 
 interface ScrollState {
-  scrollPct: number;
+  scrolled: boolean;
   activeSection: string;
 }
 
-const ScrollCtx = createContext<ScrollState>({ scrollPct: 0, activeSection: "inicio" });
+const ScrollCtx = createContext<ScrollState>({ scrolled: false, activeSection: "inicio" });
 // eslint-disable-next-line react-refresh/only-export-components
 export const useScroll = () => useContext(ScrollCtx);
 
 export function ScrollProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ScrollState>({ scrollPct: 0, activeSection: "inicio" });
+  const [state, setState] = useState<ScrollState>({ scrolled: false, activeSection: "inicio" });
 
   useEffect(() => {
     const observers = SECTIONS.map(({ id }) => {
       const el = document.getElementById(id);
       if (!el) return null;
       const ob = new IntersectionObserver(
-        ([e]) => e.isIntersecting && setState((s) => ({ ...s, activeSection: id })),
+        ([e]) => e.isIntersecting && setState((s) => (s.activeSection === id ? s : { ...s, activeSection: id })),
         { threshold: 0.3 },
       );
       ob.observe(el);
@@ -37,11 +37,12 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const el = document.documentElement;
-        const pct = el.scrollTop / Math.max(el.scrollHeight - el.clientHeight, 1);
-        setState((s) => ({ ...s, scrollPct: pct }));
+        const scrolled = window.scrollY > 40;
+        // Mismo objeto = sin re-render: solo cambia al cruzar el umbral
+        setState((s) => (s.scrolled === scrolled ? s : { ...s, scrolled }));
       });
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
